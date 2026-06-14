@@ -9,6 +9,7 @@ Use for technical articles, newsletters, short white papers, and focused guides.
 Core fields to update:
 
 - `pdftitle` and `pdfsubject` in `\hypersetup`.
+- `pdfkeywords` when relevant.
 - `\title`, `\author`, and `\date`.
 - Title page title, subtitle, description box, author block, date, and key topics.
 - `abstract` and all sample sections.
@@ -46,6 +47,12 @@ Main metadata commands:
 - `\BookSeries`
 - `\BookLabel`
 - `\BookCopyrightYear`
+
+The project generator can update these fields with:
+
+```bash
+python scripts/create_latex_project.py book --title "Title" --output ./book --subtitle "Subtitle" --author "Author" --author-role "Role" --description "Summary" --brand "Quality Analytics" --series "SERIES" --label "GUIDE" --language en
+```
 
 Chapter roles:
 
@@ -88,6 +95,14 @@ pdflatex -interaction=nonstopmode main.tex
 bibtex main
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
+```
+
+Preferred automated QA:
+
+```bash
+python scripts/build_latex_project.py <project-or-main.tex>
+python scripts/build_latex_project.py <project-or-main.tex> --strict
+python scripts/build_latex_project.py <project-or-main.tex> --no-compile
 ```
 
 ## Common fixes

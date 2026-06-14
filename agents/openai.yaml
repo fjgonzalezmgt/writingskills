@@ -1,4 +1,4 @@
 interface:
   display_name: "Write Articles and Books"
-  short_description: "Draft articles and books from LaTeX templates"
-  default_prompt: "Use $write-articles-books to draft a technical article or book from the bundled LaTeX templates."
+  short_description: "Draft, compile, and QA LaTeX articles and books"
+  default_prompt: "Use $write-articles-books to draft, compile, and QA a technical article, guide, manual, or book from the bundled Quality Analytics LaTeX templates."
