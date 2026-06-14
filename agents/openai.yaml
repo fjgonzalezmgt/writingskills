@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Articles and Books"
+  short_description: "Draft articles and books from LaTeX templates"
+  default_prompt: "Use $write-articles-books to draft a technical article or book from the bundled LaTeX templates."

@@ -1,0 +1,300 @@
+% =============================================================================
+% QUALITY ANALYTICS NEWSLETTER TEMPLATE
+% =============================================================================
+% Template para newsletters técnicos de Quality Analytics
+% Autor: Francisco Gonzalez
+% Versión: 1.0
+% Fecha: Abril 2026
+% =============================================================================
+
+\documentclass[11pt]{article}
+
+% =============================================================================
+% PAQUETES ESENCIALES
+% =============================================================================
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+% =============================================================================
+% CONFIGURACIÓN DE PÁGINA Y MÁRGENES
+% =============================================================================
+\geometry{margin=2.5cm}
+
+% =============================================================================
+% DEFINICIÓN DE COLORES CORPORATIVOS QUALITY ANALYTICS
+% =============================================================================
+\definecolor{qaBlue}{HTML}{1F4E79}      % Azul corporativo principal
+\definecolor{qaGold}{HTML}{B8860B}      % Dorado/oro para acentos
+\definecolor{qaInk}{HTML}{1E293B}       % Tinta oscura para texto
+\definecolor{qaSoft}{HTML}{EEF4F8}      % Fondo suave para cajas de código
+\definecolor{qaLine}{HTML}{D8E2EA}      % Líneas y bordes sutiles
+
+% =============================================================================
+% CONFIGURACIÓN DE HYPERLINKS
+% =============================================================================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={TITULO DEL NEWSLETTER},           % Editar seg\'un contenido
+  pdfauthor={Francisco Gonzalez},
+  pdfsubject={TEMA PRINCIPAL}                  % Editar seg\'un contenido
+}
+
+% =============================================================================
+% FORMATO DE PÁRRAFOS
+% =============================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% =============================================================================
+% CONFIGURACIÓN DE CÓDIGO/LISTINGS
+% =============================================================================
+\newif\ifincludecodesection
+\includecodesectionfalse % Cambiar a \includecodesectiontrue si el contexto requiere una seccion de codigo
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{qaSoft},
+  rulecolor=\color{qaLine}
+}
+
+% =============================================================================
+% FORMATO DE TÍTULOS DE SECCIONES
+% =============================================================================
+\titleformat{\section}{\large\bfseries\color{qaBlue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+% =============================================================================
+% INFORMACION DEL DOCUMENTO
+% =============================================================================
+\title{\textbf{TITULO PRINCIPAL}\\
+\large Subtitulo descriptivo}
+\author{Francisco Gonzalez\\Quality Analytics}
+\date{\today}
+\newcommand{\qaRightsNotice}{\copyright\ \the\year\ Francisco Gonzalez, Quality Analytics. Este material se distribuye bajo la licencia \href{https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es}{Creative Commons Atribuci\'on-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)}.}
+
+% =============================================================================
+% INICIO DEL DOCUMENTO
+% =============================================================================
+\begin{document}
+
+% =============================================================================
+% PÁGINA DE TÍTULO PERSONALIZADA
+% =============================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\color{qaInk}
+\vspace*{1.0cm}
+
+% Header del newsletter
+{\small\color{qaBlue}\bfseries QUALITY ANALYTICS NEWSLETTER}
+
+\vspace{0.5cm}
+
+% Titulo principal - editar aqui
+{\Huge\bfseries T\'itulo Principal\\[0.15cm]Subt\'itulo si aplica}
+
+\vspace{0.35cm}
+
+% Subtitulo descriptivo
+{\Large Descripci\'on o tema espec\'ifico}
+
+\vspace{0.8cm}
+
+% Caja de descripcion
+\colorbox{qaSoft}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\vspace{0.35cm}
+\textbf{P\'ublico objetivo y descripci\'on breve del contenido}\\{}
+Una o dos l\'ineas describiendo el contenido y valor del documento
+\vspace{0.35cm}
+}}
+
+\vfill
+
+% Informacion del autor y fecha
+\begin{minipage}[t]{0.58\textwidth}
+{\large\bfseries Francisco Gonzalez}\\
+Quality Analytics
+
+\vspace{0.35cm}
+{\small Publicaci\'on para newsletter t\'ecnico}\\
+{\small \today}\\[0.25cm]
+{\scriptsize \qaRightsNotice}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\raggedleft
+\textcolor{qaGold}{\rule{3.8cm}{1.2pt}}\\[0.2cm]
+{\small\color{qaBlue}[Tema clave 1]}\\
+{\small\color{qaBlue}[Tema clave 2]}
+\end{minipage}
+
+\vspace{0.8cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+% =============================================================================
+% RESUMEN/ABSTRACT
+% =============================================================================
+\begin{abstract}
+Escribe aqu\'i un resumen ejecutivo del contenido del newsletter. Debe ser conciso pero informativo, t\'ipicamente 5-8 l\'ineas explicando el prop\'osito del documento, su relevancia para profesionales de calidad y qu\'e valor aporta.
+\end{abstract}
+
+% =============================================================================
+% CONTENIDO PRINCIPAL
+% =============================================================================
+
+\section{Introducción}
+[Aquí va la introducción del tema. Contextualiza el problema o área que se abordará. Puedes usar listas para plantear preguntas clave que el documento responderá:]
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textit{¿Pregunta clave 1?}
+  \item \textit{¿Pregunta clave 2?}
+  \item \textit{¿Pregunta clave 3?}
+\end{itemize}
+
+[Continúa con más contexto y establecimiento del marco conceptual...]
+
+\section{[Segunda Sección]}
+\subsection{[Subsección si es necesaria]}
+
+[Contenido de la sección. Puedes incluir ecuaciones matemáticas:]
+
+\[
+y = mx + b
+\]
+
+[O listas numeradas/con viñetas:]
+\begin{itemize}[leftmargin=1.2cm]
+  \item Punto importante 1
+  \item Punto importante 2
+  \item Punto importante 3
+\end{itemize}
+
+% =============================================================================
+% EJEMPLO DE TABLA COMPARATIVA
+% =============================================================================
+\section{Secci\'on con Tabla Comparativa}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+\textbf{Aspecto} & \textbf{Opción A} & \textbf{Opción B} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Aspecto} & \textbf{Opción A} & \textbf{Opción B} \\
+\midrule
+\endhead
+Característica 1 & Descripción A & Descripción B \\
+Característica 2 & Descripción A & Descripción B \\
+Característica 3 & Descripción A & Descripción B \\
+\bottomrule
+\end{longtable}
+
+% =============================================================================
+% EJEMPLO DE FIGURA
+% =============================================================================
+\section{Secci\'on con Gr\'aficos}
+
+[Texto explicativo antes de la figura...]
+
+\begin{figure}[htbp]
+\centering
+% \includegraphics[width=0.82\textwidth]{figs/nombre_figura.png}
+\caption{Descripci\'on clara de qu\'e muestra la figura y qu\'e conclusi\'on se puede extraer}
+\end{figure}
+
+Texto despu\'es de la figura con interpretaci\'on o comentarios adicionales...
+
+% =============================================================================
+% EJEMPLO DE CODIGO O CUADRO DESTACADO
+% =============================================================================
+\ifincludecodesection
+\section{Secci\'on T\'ecnica con C\'odigo}
+
+Si necesitas mostrar c\'odigo, usa el entorno lstlisting:
+
+\begin{lstlisting}[language=R]
+# Ejemplo de codigo en R
+data <- rnorm(100, mean=50, sd=5)
+mean(data)
+sd(data)
+\end{lstlisting}
+\fi
+
+% =============================================================================
+% CONCLUSIONES
+% =============================================================================
+\section{Conclusiones}
+
+Resume los puntos clave del documento:
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Conclusi\'on o insight 1
+  \item Conclusi\'on o insight 2
+  \item Conclusi\'on o insight 3
+\end{itemize}
+
+Cierra con una reflexi\'on final o llamada a la acci\'on...
+
+% =============================================================================
+% REFERENCIAS (OPCIONAL)
+% =============================================================================
+\section*{Referencias}
+Si aplica, lista las referencias bibliogr\'aficas o recursos adicionales
+
+% =============================================================================
+% INFORMACION DE CONTACTO O NOTAS FINALES (OPCIONAL)
+% =============================================================================
+\vfill
+\begin{center}
+\small
+\textcolor{qaBlue}{\rule{8cm}{0.5pt}}\\[0.3cm]
+Quality Analytics Newsletter\\
+\texttt{francisco.gonzalez@qualityanalytics.info}\\{}
+Sitio web o informaci\'on adicional de contacto\\[0.25cm]
+{\scriptsize \qaRightsNotice}
+\end{center}
+
+\end{document}
+
+% =============================================================================
+% INSTRUCCIONES DE USO
+% =============================================================================
+%
+% 1. Editar los campos marcados con [CORCHETES] según el contenido específico
+% 2. Las secciones marcadas como EJEMPLO pueden duplicarse según necesidad
+% 3. Mantener la estructura de colores y formato para consistencia de marca
+% 4. Las figuras deben guardarse en la carpeta figs/
+% 5. Para compilar: pdflatex newsletter_template.tex (ejecutar 2 veces)
+%
+% COLORES DISPONIBLES:
+% - qaBlue: Títulos principales y elementos destacados
+% - qaGold: Acentos y líneas decorativas
+% - qaInk: Texto principal
+% - qaSoft: Fondos de cajas y código
+% - qaLine: Bordes y separadores
+%
+% =============================================================================

@@ -1,0 +1,318 @@
+% =============================================================================
+% GENERIC BOOK STYLE TEMPLATE
+% =============================================================================
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[plainpages=false,pdfpagelabels,hypertexnames=false]{hyperref}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{textcomp}
+
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\geometry{
+  inner=2.8cm,
+  outer=2.3cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=26pt
+}
+
+\definecolor{bookBlue}{HTML}{1F4E79}
+\definecolor{bookGold}{HTML}{B8860B}
+\definecolor{bookInk}{HTML}{1E293B}
+\definecolor{bookSoft}{HTML}{EEF4F8}
+\definecolor{bookLine}{HTML}{D8E2EA}
+\definecolor{bookWarn}{HTML}{9A3412}
+\definecolor{bookTip}{HTML}{166534}
+\definecolor{bookAlert}{HTML}{92400E}
+\definecolor{bookPractice}{HTML}{0F766E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={\BookTitle},
+  pdfauthor={\BookAuthor},
+  pdfsubject={\BookPdfSubject}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setstretch{1.05}
+\emergencystretch=2em
+\hfuzz=3pt
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\hbadness=10000
+\vbadness=10000
+\captionsetup[figure]{
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{bookInk}}
+  {\filleft\Large\color{bookGold}\chaptername\ \thechapter}
+  {0.6ex}
+  {\filleft\Huge}
+  [\vspace{0.8ex}\color{bookLine}\titlerule]
+\titleformat{\section}{\large\bfseries\color{bookBlue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\makeatletter
+\addto\extrasspanish{\def\es@scroman#1{#1}}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\nouppercase{\leftmark}}
+\fancyhead[RO]{\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\newcommand{\sourcenote}[1]{%
+  {\footnotesize\raggedright\color{bookInk!75}#1\par}%
+}
+\newcommand{\interpretationnote}[1]{%
+  {\footnotesize\color{bookBlue}\textbf{Interpretacion:} #1\par}%
+}
+\DeclareRobustCommand{\foreignterm}[1]{\textit{#1}}
+\newcommand{\bookCallout}[3]{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=#2!8,
+    colframe=#2!85!black,
+    boxrule=0.9pt,
+    arc=3mm,
+    left=2.8mm,
+    right=2.8mm,
+    top=1.8mm,
+    bottom=1.8mm,
+    title=\textbf{#1},
+    coltitle=#2!85!black,
+    fonttitle=\bfseries,
+    colbacktitle=#2!16,
+    attach boxed title to top left={xshift=2.2mm,yshift*=-\tcboxedtitleheight/2},
+    boxed title style={
+      colframe=#2!85!black,
+      colback=#2!16,
+      boxrule=0.9pt,
+      arc=2.2mm
+    }
+  ]
+  #3
+  \end{tcolorbox}
+}
+\newcommand{\BookNote}[1]{\bookCallout{Nota}{bookBlue}{#1}}
+\newcommand{\BookWarning}[1]{\bookCallout{Advertencia}{bookWarn}{#1}}
+\newcommand{\BookAlert}[1]{\bookCallout{Alerta}{bookAlert}{#1}}
+\newcommand{\BookPractice}[1]{\bookCallout{Practica recomendada}{bookPractice}{#1}}
+\newcommand{\BookTip}[1]{\bookCallout{Tip}{bookTip}{#1}}
+
+\tikzset{
+  bookPanel/.style={
+    draw=bookLine,
+    fill=bookSoft!55,
+    rounded corners=16pt,
+    line width=0.8pt
+  },
+  bookCard/.style={
+    draw=bookBlue,
+    fill=white,
+    rounded corners=9pt,
+    line width=1.1pt,
+    minimum width=3.35cm,
+    minimum height=1.35cm,
+    align=center,
+    inner sep=6pt,
+    text=bookInk,
+    font=\sffamily\small\bfseries
+  },
+  bookCore/.style={
+    circle,
+    draw=bookInk,
+    fill=bookGold!14,
+    line width=1.2pt,
+    minimum size=2.45cm,
+    align=center,
+    inner sep=4pt,
+    text=bookInk,
+    font=\sffamily\small\bfseries
+  },
+  bookConnector/.style={
+    draw=bookInk!70,
+    line width=1.0pt,
+    rounded corners=11pt,
+    -{Stealth[length=3.2mm,width=2.6mm]}
+  },
+  bookHub/.style={
+    circle,
+    fill=bookGold,
+    inner sep=1.8pt,
+    draw=none
+  }
+}
+
+\newcommand{\bookConceptMapFigure}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[bookPanel] (-7.4,-1.2) rectangle (7.4,4.5);
+  \node[bookCore] (core) at (0,3.15) {Tema\\central};
+  \node[bookCard] (one) at (-5.4,0.0) {Eje 1};
+  \node[bookCard] (two) at (-1.8,0.0) {Eje 2};
+  \node[bookCard] (three) at (1.8,0.0) {Eje 3};
+  \node[bookCard] (four) at (5.4,0.0) {Eje 4};
+  \node[bookHub] (hub) at (0,1.65) {};
+  \draw[bookConnector] (core.south) -- (hub);
+  \draw[bookConnector] (hub) -| (one.north);
+  \draw[bookConnector] (hub) -| (two.north);
+  \draw[bookConnector] (hub) -| (three.north);
+  \draw[bookConnector] (hub) -| (four.north);
+\end{tikzpicture}%
+}
+
+\newcommand{\bookLifecycleFigure}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[bookPanel] (-5.95,-4.9) rectangle (5.95,5.05);
+  \draw[line width=16pt, draw=bookLine]
+    (128:3.95) arc[start angle=128,end angle=-232,radius=3.95];
+  \draw[line width=16pt, draw=bookBlue!28, -{Stealth[length=7mm,width=6mm]}]
+    (128:3.95) arc[start angle=128,end angle=-232,radius=3.95];
+  \node[bookHub, scale=1.2] at (0,0.95) {};
+  \node[text=bookBlue, font=\sffamily\bfseries\Large] at (0,0.25) {Ciclo};
+  \node[text=bookInk!72, font=\sffamily\small] at (0,-0.55) {desarrollo continuo};
+  \node[bookCard, minimum width=2.85cm] at (0,4.15) {Inicio};
+  \node[bookCard, minimum width=2.85cm] at (3.95,2.55) {Desarrollo};
+  \node[bookCard, minimum width=2.85cm] at (4.35,-0.35) {Revision};
+  \node[bookCard, minimum width=2.85cm] at (2.0,-3.15) {Aplicacion};
+  \node[bookCard, minimum width=2.85cm] at (-2.0,-3.15) {Evaluacion};
+  \node[bookCard, minimum width=2.85cm] at (-4.35,-0.35) {Mejora};
+  \node[bookCard, minimum width=2.85cm] at (-3.95,2.55) {Sintesis};
+\end{tikzpicture}%
+}
+
+\newcommand{\makeBookCover}{%
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[bookBlue] (current page.north west) rectangle ($(current page.north east)+(0,-2.05cm)$);
+  \fill[bookGold] ($(current page.north west)+(0,-2.05cm)$) rectangle ($(current page.north east)+(0,-2.25cm)$);
+  \fill[bookSoft!35] ($(current page.north west)+(0,-8.8cm)$) rectangle ($(current page.south east)+(0,3.2cm)$);
+  \fill[white] ($(current page.north west)+(1.8cm,-3.6cm)$) rectangle ($(current page.south east)+(-1.8cm,1.9cm)$);
+  \draw[bookLine,line width=0.85pt] ($(current page.north west)+(1.8cm,-3.6cm)$) rectangle ($(current page.south east)+(-1.8cm,1.9cm)$);
+  \fill[bookGold!9] ($(current page.north west)+(1.8cm,-18.2cm)$) rectangle ($(current page.south east)+(-1.8cm,2.6cm)$);
+\end{tikzpicture}
+
+\color{bookInk}
+\vspace*{1.1cm}
+
+\hspace*{2.45cm}\begin{minipage}[t][0.84\textheight][t]{0.70\textwidth}
+{\Large\color{white}\bfseries \BookBrand}\\[0.18cm]
+{\small\color{white!88} \BookSeries}
+
+\vspace{2.05cm}
+
+{\small\color{bookBlue}\bfseries \BookLabel}
+
+\vspace{0.9cm}
+
+{\fontsize{24}{30}\selectfont\bfseries \BookTitleCover\par}
+
+\vspace{0.8cm}
+
+{\large\color{bookInk!80}\BookSubtitle\par}
+
+\vspace{1.0cm}
+
+{\normalsize\color{bookGold}\bfseries \BookEdition\par}
+
+\vspace{1.15cm}
+
+{\small\color{bookInk!78}\textbf{Enfoque:} \BookFocus}
+
+\vfill
+
+{\large\bfseries \BookAuthor}\\[0.18cm]
+{\small \BookAuthorRole}
+
+\vspace{0.55cm}
+
+{\footnotesize Publicacion especializada | \BookLocation}
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+}
+
+\newcommand{\makeBookFrontMatter}{%
+\frontmatter
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small
+\textcopyright\ \BookCopyrightYear\ \BookAuthor
+
+Esta obra se distribuye bajo la licencia Creative Commons Atribucion-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0).
+
+\textbf{Usted es libre de:}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Compartir --- copiar y redistribuir el material en cualquier medio o formato.
+\end{itemize}
+
+\textbf{Bajo las siguientes condiciones:}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Atribucion --- debe dar credito adecuado al autor.
+  \item No Comercial --- no puede utilizar el material con fines comerciales.
+  \item Sin Derivadas --- no puede modificar, transformar ni construir a partir del material.
+\end{itemize}
+
+Para usos comerciales, adaptaciones o distribucion institucional, contactar al autor.
+}
+\vspace*{\fill}
+\clearpage
+
+\chapter*{Resumen Ejecutivo}
+\addcontentsline{toc}{chapter}{Resumen Ejecutivo}
+
+\BookSummary
+
+\vspace{0.8cm}
+\colorbox{bookSoft}{%
+\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\textbf{Publicado por:} \BookBrand
+}}
+
+\tableofcontents
+\mainmatter
+}

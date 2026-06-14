@@ -1,0 +1,39 @@
+% =============================================================================
+% TEMPLATE REUTILIZABLE LIBRO GENERICO
+% =============================================================================
+
+\documentclass[11pt,openany]{book}
+
+% --- Datos editables del libro ---
+\newcommand{\BookTitle}{Titulo del libro o material}
+\newcommand{\BookTitleCover}{Titulo del libro o\\material en portada}
+\newcommand{\BookSubtitle}{Subtitulo con alcance, audiencia y objetivo}
+\newcommand{\BookEdition}{Primera edicion, mes 2026}
+\newcommand{\BookAuthor}{Nombre del autor}
+\newcommand{\BookAuthorRole}{Perfil o descripcion breve del autor}
+\newcommand{\BookLocation}{Guatemala}
+\newcommand{\BookSummary}{Resumen ejecutivo del material. Explica de forma breve de que trata, para quien fue escrito y que tipo de utilidad practica o conceptual ofrece.}
+\newcommand{\BookFocus}{claridad conceptual, aplicacion, criterio y estructura}
+\newcommand{\BookPdfSubject}{Tema general del documento}
+\newcommand{\BookBrand}{Nombre de marca, empresa o sello editorial}
+\newcommand{\BookSeries}{SERIE O COLECCION EDITORIAL}
+\newcommand{\BookLabel}{MATERIAL DE REFERENCIA}
+\newcommand{\BookCopyrightYear}{2026}
+
+\input{generic_book_style}
+
+\begin{document}
+
+\makeBookCover
+\makeBookFrontMatter
+
+\input{chapters/00_introduccion}
+\input{chapters/01_contexto_y_fundamentos}
+\input{chapters/02_desarrollo_del_tema}
+\input{chapters/03_herramientas_o_metodos}
+\input{chapters/04_aplicacion_y_cierre}
+\backmatter
+\input{chapters/05_glosario}
+\input{chapters/06_recursos}
+
+\end{document}
